@@ -76,4 +76,12 @@ resource "aws_ecs_service" "app" {
   tags = {
     Project = "CloudShip"
   }
+
+  lifecycle {
+    ignore_changes = [
+      desired_count,
+      task_definition
+    ]
+  }
 }
+
