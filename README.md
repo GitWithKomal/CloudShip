@@ -6,29 +6,28 @@ CloudShip demonstrates an end-to-end DevOps workflow covering application testin
 
 The application was successfully deployed to AWS ECS Fargate, and both API endpoints were verified against the live deployment. AWS resources were subsequently destroyed to avoid ongoing infrastructure charges.
 
----
-
 ## Architecture
 
+```mermaid
 flowchart TD
-A[Developer] --> B[GitHub Repository]
-B --> C[GitHub Actions CI]
-C --> D[Pytest]
-C --> E[Docker Build]
-E --> F[CI Success]
+    A["Developer"] --> B["GitHub Repository"]
+    B --> C["GitHub Actions CI"]
+    C --> D["Pytest"]
+    C --> E["Docker Build"]
 
-    G[Manual Deployment Trigger] --> H[GitHub Actions CD]
-    H --> I[GitHub OIDC]
-    I --> J[AWS IAM Role]
-    J --> K[Amazon ECR]
-    K --> L[AWS ECS Fargate]
-    L --> M[FastAPI Application]
-    M --> N[Amazon CloudWatch Logs]
+    F["Manual Deployment Trigger"] --> G["GitHub Actions CD"]
+    G --> H["GitHub OIDC"]
+    H --> I["AWS IAM Role"]
+    I --> J["Amazon ECR"]
+    J --> K["AWS ECS Fargate"]
+    K --> L["FastAPI Application"]
+    L --> M["Amazon CloudWatch Logs"]
 
-    O[Terraform] --> P[AWS Infrastructure]
-    P --> K
-    P --> L
-    P --> N
+    N["Terraform"] --> O["AWS Infrastructure"]
+    O --> J
+    O --> K
+    O --> M
+```
 
 ## Technology Stack
 
