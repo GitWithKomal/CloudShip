@@ -31,7 +31,7 @@ variable "memory" {
 variable "allowed_cidr" {
   description = "CIDR range allowed to access the CloudShip API"
   type        = string
-  default     = "127.0.0.1/32"
+  default     = "47.11.20.66/32"
 }
 
 variable "desired_count" {
